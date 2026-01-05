@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/RestaurantBooking/static/css/main.56a000fe.css",
+    "main.js": "/RestaurantBooking/static/js/main.3c0196f4.js",
+    "index.html": "/RestaurantBooking/index.html",
+    "main.56a000fe.css.map": "/RestaurantBooking/static/css/main.56a000fe.css.map",
+    "main.3c0196f4.js.map": "/RestaurantBooking/static/js/main.3c0196f4.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.56a000fe.css",
+    "static/js/main.3c0196f4.js"
+  ]
+}

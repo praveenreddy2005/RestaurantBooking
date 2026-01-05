@@ -53,7 +53,7 @@ export default function BookingForm() {
 
   return (
     <div className="booking-form-container">
-      <h2>📅 Book Your Table</h2>
+      <h2>Reserve Your Table</h2>
       
       {message && (
         <div className={`alert ${message.startsWith('✅') ? 'success' : 'error'}`}>
@@ -64,17 +64,17 @@ export default function BookingForm() {
       <form onSubmit={handleSubmit} className="booking-form">
         {/* Table Selection */}
         <div className="form-group">
-          <label>Table</label>
+          <label>🍽️ Select Table</label>
           <select
             name="table_id"
             value={formData.table_id}
             onChange={handleChange}
             required
           >
-            <option value="">Choose table...</option>
+            <option value="">Choose your perfect table...</option>
             {tables.map((table) => (
               <option key={table.id} value={table.id}>
-                {table.name} ({table.capacity} seats)
+                {table.name} • Capacity: {table.capacity} guests
               </option>
             ))}
           </select>
@@ -82,7 +82,7 @@ export default function BookingForm() {
 
         {/* Date */}
         <div className="form-group">
-          <label>Date</label>
+          <label>📅 Preferred Date</label>
           <input
             type="date"
             name="booking_date"
@@ -95,7 +95,7 @@ export default function BookingForm() {
 
         {/* Time */}
         <div className="form-group">
-          <label>Time</label>
+          <label>🕒 Time</label>
           <input
             type="time"
             name="booking_time"
@@ -107,7 +107,7 @@ export default function BookingForm() {
 
         {/* Guests */}
         <div className="form-group">
-          <label>Guests</label>
+          <label>👥 Number of Guests</label>
           <input
             type="number"
             name="guests"
@@ -121,7 +121,7 @@ export default function BookingForm() {
         </div>
 
         <button type="submit" disabled={loading} className="submit-btn">
-          {loading ? '⏳ Creating Booking...' : '✅ Confirm Booking'}
+          {loading ? '⏳ Processing...' : '✨ Complete Reservation'}
         </button>
       </form>
     </div>

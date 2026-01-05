@@ -1,88 +1,3 @@
-// import React, { useState, useEffect } from 'react';
-// import { bookingAPI } from '../services/api';
-
-// export default function BookingList() {
-//   const [bookings, setBookings] = useState([]);
-//   const [loading, setLoading] = useState(true);
-//   const [message, setMessage] = useState('');
-
-//   const fetchBookings = async () => {
-//     try {
-//       const { data } = await bookingAPI.myBookings();
-//       setBookings(data);
-//       setLoading(false);
-//     } catch (error) {
-//       setMessage('Error loading bookings');
-//       setLoading(false);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchBookings();
-//   }, []);
-
-//   const handleCancel = async (id) => {
-//     if (!window.confirm('Cancel this booking?')) return;
-    
-//     try {
-//       await bookingAPI.cancel(id);
-//       setMessage('✅ Booking cancelled successfully!');
-//       fetchBookings(); // Refresh list
-//     } catch (error) {
-//       setMessage('Error cancelling booking');
-//     }
-//   };
-
-//   if (loading) {
-//     return <div className="my-bookings">⏳ Loading your bookings...</div>;
-//   }
-
-//   return (
-//     <div className="my-bookings">
-//       <h2>📋 My Bookings ({bookings.length})</h2>
-      
-//       {message && (
-//         <div className={`alert ${message.includes('✅') ? 'success' : 'error'}`}>
-//           {message}
-//         </div>
-//       )}
-
-//       {bookings.length === 0 ? (
-//         <div className="no-bookings">
-//           <p>No bookings yet. <a href="/book">Book now!</a></p>
-//         </div>
-//       ) : (
-//         <div className="booking-list">
-//           {bookings.map((booking) => (
-//             <div key={booking.id} className="booking-card">
-//               <div className="booking-header">
-//                 <h3>{booking.table_name}</h3>
-//                 <span className={`status status-${booking.status}`}>
-//                   {booking.status.toUpperCase()}
-//                 </span>
-//               </div>
-              
-//               <div className="booking-details">
-//                 <p>📅 {new Date(booking.booking_date).toLocaleDateString('en-IN')}</p>
-//                 <p>🕒 {booking.booking_time}</p>
-//                 <p>👥 {booking.guests} / {booking.capacity} guests</p>
-//                 <p className="created">Created: {new Date(booking.created_at).toLocaleString()}</p>
-//               </div>
-              
-//               <button 
-//                 onClick={() => handleCancel(booking.id)}
-//                 className="cancel-btn"
-//               >
-//                 ❌ Cancel Booking
-//               </button>
-//             </div>
-//           ))}
-//         </div>
-//       )}
-//     </div>
-//   );
-// }
-
 import React, { useState, useEffect } from "react";
 import { bookingAPI } from "../services/api";
 import axios from "axios";
@@ -109,20 +24,18 @@ export default function BookingList() {
     fetchBookings();
   }, []);
 
-  // ❌ Cancel booking
   const handleCancel = async (id) => {
-    if (!window.confirm("Cancel this booking?")) return;
+    if (!window.confirm("Are you sure you want to cancel this reservation?")) return;
 
     try {
       await bookingAPI.cancel(id);
-      setMessage("✅ Booking cancelled successfully!");
+      setMessage("✅ Reservation cancelled successfully!");
       fetchBookings();
     } catch (error) {
-      setMessage("❌ Error cancelling booking");
+      setMessage("❌ Error cancelling reservation");
     }
   };
 
-  // 💳 Pay ₹25
   const handlePayment = async (bookingId) => {
     try {
       const res = await axios.post(
@@ -135,71 +48,87 @@ export default function BookingList() {
         }
       );
 
-      setMessage(`✅ Payment successful (₹${res.data.amount})`);
+      setMessage(`✅ Payment successful! Amount paid: ₹${res.data.amount}`);
       fetchBookings();
     } catch (error) {
-      setMessage("❌ Payment failed");
+      setMessage("❌ Payment processing failed");
     }
   };
 
   if (loading) {
-    return <div className="my-bookings">⏳ Loading your bookings...</div>;
+    return <div className="my-bookings-page"><p style={{textAlign: "center", padding: "2rem"}}>⏳ Loading your reservations...</p></div>;
   }
 
   return (
-    <div className="my-bookings">
-      <h2>📋 My Bookings ({bookings.length})</h2>
-
+    <div>
       {message && (
-        <div className={`alert ${message.includes("✅") ? "success" : "error"}`}>
+        <div className={`alert ${message.includes("✅") ? "success" : "error"}`} style={{maxWidth: "800px", margin: "0 auto 2.5rem"}}>
           {message}
         </div>
       )}
 
       {bookings.length === 0 ? (
-        <p>No bookings yet. <a href="/book">Book now!</a></p>
+        <div style={{textAlign: "center", padding: "4rem 2rem", position: "relative", zIndex: 2}}>
+          <h2 style={{color: "#fff", marginBottom: "1rem", fontSize: "1.8rem"}}>No Reservations Yet</h2>
+          <p style={{color: "#d1d5db", fontSize: "1.1rem", marginBottom: "2rem"}}>
+            Start booking your perfect dining experience today
+          </p>
+          <a href="/book" className="btn primary" style={{display: "inline-block"}}>
+            Make a Reservation
+          </a>
+        </div>
       ) : (
         <div className="booking-list">
           {bookings.map((booking) => (
             <div key={booking.id} className="booking-card">
               <h3>{booking.table_name}</h3>
 
-              <p>📅 {new Date(booking.booking_date).toLocaleDateString("en-IN")}</p>
-              <p>🕒 {booking.booking_time}</p>
-              <p>👥 {booking.guests} / {booking.capacity} guests</p>
-
-              {/* PAYMENT STATUS */}
               <p>
-                💳 Payment:
-                <strong
-                  style={{
-                    color:
-                      booking.payment_status === "paid" ? "green" : "orange",
-                    marginLeft: "6px",
-                  }}
-                >
-                  {booking.payment_status || "pending"}
-                </strong>
+                <strong>📅 Date:</strong> 
+                {new Date(booking.booking_date).toLocaleDateString("en-IN", { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })}
+              </p>
+              <p>
+                <strong>🕒 Time:</strong> 
+                {booking.booking_time}
+              </p>
+              <p>
+                <strong>👥 Guests:</strong> 
+                {booking.guests} of {booking.capacity} seats
               </p>
 
-              {/* PAY BUTTON */}
-              {booking.payment_status !== "paid" && (
+              <div className="status" style={{display: "block", marginBottom: "1rem"}}>
+                {booking.status === "cancelled" ? "❌ Cancelled" : "✓ Confirmed"}
+              </div>
+
+              <div className="payment-status">
+                <strong style={{color: var(--text-dark)}}>💳 Payment</strong>
+                <span className={booking.payment_status === "paid" ? "payment-paid" : "payment-pending"}>
+                  {booking.payment_status === "paid" ? "✓ Paid (₹25)" : "◆ Pending (₹25)"}
+                </span>
+              </div>
+
+              {booking.payment_status !== "paid" && booking.status !== "cancelled" && (
                 <button
                   className="pay-btn"
                   onClick={() => handlePayment(booking.id)}
                 >
-                  💰 Pay ₹25
+                  💚 Complete Payment
                 </button>
               )}
 
-              {/* CANCEL BUTTON */}
               {booking.status !== "cancelled" && (
                 <button
                   className="cancel-btn"
                   onClick={() => handleCancel(booking.id)}
                 >
-                  ❌ Cancel Booking
+                  ❌ Cancel Reservation
                 </button>
+              )}
+
+              {booking.status === "cancelled" && (
+                <div style={{padding: "1rem", background: "linear-gradient(135deg, #ffebee, #fce4ec)", borderRadius: "10px", color: "#c62828", textAlign: "center", marginTop: "1rem", fontWeight: "500", border: "2px solid #ef5350"}}>
+                  ✗ This reservation has been cancelled
+                </div>
               )}
             </div>
           ))}

@@ -5,8 +5,8 @@ export default function MyBookings() {
   return (
     <div className="my-bookings-page">
       <header className="page-header">
-        <h1>📋 My Bookings</h1>
-        <p>Manage your reservations</p>
+        <h1>Your Reservations</h1>
+        <p>Manage and track all your dining reservations</p>
       </header>
       <BookingList />
     </div>

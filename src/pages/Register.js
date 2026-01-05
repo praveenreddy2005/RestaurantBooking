@@ -6,10 +6,14 @@ export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleRegister = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError("");
     try {
       await axios.post("http://localhost:5000/api/auth/register", {
         name,
@@ -18,14 +22,18 @@ export default function Register() {
       });
       navigate("/login");
     } catch (err) {
-      alert("Registration failed");
+      setError(err.response?.data?.message || "Registration failed");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>Register</h2>
+        <h2>Join Us Today</h2>
+
+        {error && <div className="alert error">{error}</div>}
 
         <form onSubmit={handleRegister}>
           <input
@@ -38,7 +46,7 @@ export default function Register() {
 
           <input
             type="email"
-            placeholder="Email"
+            placeholder="Email Address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -46,17 +54,19 @@ export default function Register() {
 
           <input
             type="password"
-            placeholder="Password"
+            placeholder="Create Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
 
-          <button type="submit">Register</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Creating Account..." : "Create Account"}
+          </button>
         </form>
 
-        <p style={{ marginTop: "1rem", textAlign: "center" }}>
-          Already have an account? <Link to="/login">Login</Link>
+        <p>
+          Already have an account? <Link to="/login">Sign in</Link>
         </p>
       </div>
     </div>

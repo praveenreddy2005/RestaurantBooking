@@ -13,23 +13,23 @@ export default function Navbar({ user, setUser }) {
   return (
     <nav className="navbar">
       <Link to="/" className="logo">
-        🍽️ Restaurant Booking
+        Dine Elegantly
       </Link>
       
       <div className="nav-links">
-        <Link to="/">🏠 Home</Link>
+        <Link to="/">Home</Link>
         
         {!user ? (
           <>
-            <Link to="/login">🔐 Login</Link>
-            <Link to="/register">📝 Register</Link>
+            <Link to="/login">Sign In</Link>
+            <Link to="/register">Join Us</Link>
           </>
         ) : (
           <>
-            <Link to="/book">+ Book Table</Link>
-            <Link to="/my-bookings">📋 My Bookings</Link>
+            <Link to="/book">Reserve</Link>
+            <Link to="/my-bookings">My Bookings</Link>
             <button onClick={handleLogout} className="logout-btn">
-              🚪 Logout
+              Sign Out
             </button>
           </>
         )}
