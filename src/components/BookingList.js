@@ -101,7 +101,7 @@ export default function BookingList() {
               </div>
 
               <div className="payment-status">
-                <strong style={{color: var(--text-dark)}}>💳 Payment</strong>
+                <strong style={{color: "var(--text-dark)"}}>💳 Payment</strong>
                 <span className={booking.payment_status === "paid" ? "payment-paid" : "payment-pending"}>
                   {booking.payment_status === "paid" ? "✓ Paid (₹25)" : "◆ Pending (₹25)"}
                 </span>
